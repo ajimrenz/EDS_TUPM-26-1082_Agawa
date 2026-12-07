@@ -1,0 +1,113 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}AgriFlux Analytics{% endblock %}</title>
+
+    <meta name="description" content="Explore Tucson reference evapotranspiration, weather observations, seasonal statistics and interactive research visualizations.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AgriFlux Analytics | Smart Agriculture">
+    <meta property="og:description" content="Engineering data analytics for weather and reference evapotranspiration.">
+    <meta property="og:image" content="{{ social_image_url }}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    {% if canonical_url %}
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    {% endif %}
+
+    {% if current_user.is_authenticated or request.endpoint in ['login', 'register', 'signed_out'] %}
+    <meta name="robots" content="noindex, nofollow">
+    {% endif %}
+
+    <meta name="theme-color" content="#17382b">
+
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="{% if current_user.is_authenticated %}workspace{% endif %}">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="top">
+        <a class="brand" href="{{ url_for('home') }}">
+            <span class="mark">◈</span>
+            AgriFlux<span class="brand-sub">ANALYTICS</span>
+        </a>
+
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav" type="button">Menu</button>
+
+        <nav id="nav" aria-label="Main navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Overview</a>
+            <a href="{{ url_for('dataset') }}">Dataset</a>
+            <a href="{{ url_for('visualizations') }}">Visualizations</a>
+            {% endif %}
+
+            <a href="{{ url_for('about') }}">Methodology</a>
+
+            {% if current_user.is_authenticated %}
+            <form method="post" action="{{ url_for('logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="outline" type="submit">Sign out</button>
+            </form>
+            {% else %}
+            <a href="{{ url_for('login') }}">Sign in</a>
+            <a class="button" href="{{ url_for('register') }}">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container" id="main-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <div class="flash {{ category }}" role="status">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div>
+            AGR-01 / SMART AGRICULTURE
+            <span>Computer Programming | TUP Manila | Jimrenz Agawa</span>
+        </div>
+
+        <div class="footer-links">
+            <a href="{{ url_for('privacy') }}">Privacy</a>
+            <a href="{{ url_for('terms') }}">Terms</a>
+            <a href="{{ url_for('privacy') }}#cookie-preferences">Cookie settings</a>
+        </div>
+    </footer>
+
+    {% if show_cookie_notice %}
+    <aside class="cookie-banner" aria-label="Cookie preferences">
+        <div>
+            <strong>Your privacy choices</strong>
+            <p>
+                Essential cookies keep the application working.
+                Optional anonymous page counts are disabled unless you allow them.
+                <a href="{{ url_for('privacy') }}">Privacy notice</a>
+            </p>
+        </div>
+
+        <form method="post" action="{{ url_for('cookie_preferences') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="button" name="choice" value="essential">Essential only</button>
+            <button class="outline" name="choice" value="analytics">Allow analytics</button>
+        </form>
+    </aside>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

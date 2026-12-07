@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Dataset explorer | AgriFlux Analytics{% endblock %}
+
+{% block content %}
+<p class="eyebrow">RESEARCH WORKSPACE / DATA</p>
+<h1>Dataset explorer</h1>
+<p>Station az01 · 2020–2024 · metric · complete-case analysis</p>
+
+{% if report %}
+<section class="panel">
+    <h2>Cleaning and mapping</h2>
+    <p>{{report.final_rows}} retained rows. Flagged or incomplete core observations excluded; statistical outliers retained.</p>
+
+    <dl class="metrics">
+        {% for k,v in report.column_mapping.items() %}
+        <dt>{{k}}</dt>
+        <dd>{{v}}</dd>
+        {% endfor %}
+    </dl>
+
+    <p>Missing by variable: {{report.missing_by_variable}}</p>
+    <p>Conversion failures (before filtering): {{report.conversion_failures}}</p>
+
+    <a href="{{url_for('asset',name='cleaned',download=1)}}">Download cleaned CSV</a>
+</section>
+
+<section class="panel">
+    <form class="search" method="get">
+        <label for="q">Search observations</label>
+        <input id="q" name="q" value="{{q}}" placeholder="Date, season, or value">
+        <button class="button">Search</button>
+    </form>
+
+    <p>{{total}} matching records · page {{page}} of {{pages}}</p>
+
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    {% for c in cols %}
+                    <th>{{c}}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    {% for v in row %}
+                    <td>{{v}}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="actions">
+        {% if page>1 %}
+        <a class="outline" href="{{url_for('dataset',page=page-1,q=q)}}">Previous</a>
+        {% endif %}
+
+        {% if page<pages %}
+        <a class="outline" href="{{url_for('dataset',page=page+1,q=q)}}">Next</a>
+        {% endif %}
+    </div>
+</section>
+
+{% else %}
+
+<div class="empty">
+    No analysis yet. <a href="{{url_for('dashboard')}}">Return to dashboard</a>.
+</div>
+
+{% endif %}
+{% endblock %}

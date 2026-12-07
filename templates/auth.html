@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ 'Sign up' if mode=='register' else 'Sign in' }} | AgriFlux Analytics{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-art">
+        <div class="sun"></div>
+        <div class="contours"></div>
+        <div class="orbit one"></div>
+        <div class="orbit two"></div>
+
+        <div class="auth-copy">
+            <p class="eyebrow">AGR-01 / AGRIFLUX</p>
+            <h1>Science in every drop.</h1>
+            <p>From weather records to evidence for water management.</p>
+        </div>
+    </div>
+
+    <article class="auth-panel">
+        <p class="eyebrow">RESEARCH WORKSPACE</p>
+        <h1>{{'Create your account' if mode=='register' else 'Welcome back'}}</h1>
+        <p class="muted">{{'Register to access the protected research dashboard.' if mode=='register' else 'Sign in to continue your analysis.'}}</p>
+
+        <form method="post" class="form-stack">
+            {{form.hidden_tag()}}
+
+            {% for field in [form.email,form.password] + ([form.confirm] if mode=='register' else []) %}
+            <div>
+                {{field.label}}
+                {{field(class_='field',autocomplete='email' if field.name=='email' else ('new-password' if mode=='register' else 'current-password'))}}
+
+                {% for e in field.errors %}
+                <small class="error-text">{{e}}</small>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            {{form.submit(class_='button')}}
+        </form>
+
+        <p>
+            {{'Already registered?' if mode=='register' else 'New to AgriFlux?'}}
+            <a href="{{url_for('login' if mode=='register' else 'register')}}">
+                {{'Sign in' if mode=='register' else 'Create an account'}}
+            </a>
+        </p>
+    </article>
+</section>
+{% endblock %}

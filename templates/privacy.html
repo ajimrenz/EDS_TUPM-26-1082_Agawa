@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Privacy | AgriFlux Analytics{% endblock %}
+
+{% block content %}
+<p class="eyebrow">ACCOUNT & DATA</p>
+<h1>Privacy notice</h1>
+
+<section class="panel prose">
+    <h2>Information collected</h2>
+    <p>Registration requires an email address and password. The application stores your email and a password hash in its local account database, not your original password. Please use a demonstration account rather than a sensitive personal email for classroom testing.</p>
+
+    <h2>Sessions and cookies</h2>
+    <p>An essential session cookie supports authentication, form protection and feedback. A separate preference cookie stores your analytics choice for up to 180 days. Optional analytics are off unless you choose to enable them.</p>
+
+    <h2>Optional site analytics</h2>
+    <p>If enabled, the application records daily aggregate counts of public page views in a local database. These counts do not include your email, IP address, browsing history, or account identifier. No third-party analytics services are used. Security rate limits temporarily use connection addresses in server memory; server or hosting access logs may separately record request information.</p>
+
+    <h2>Data storage and access</h2>
+    <p>Account records are stored by the instance operator. Research outputs require sign-in. Contact the operator of this instance to request account access or deletion. Avoid uploading or sharing credentials, private account records or confidential information. The operator should confirm applicable privacy requirements before any public deployment.</p>
+
+    <h2 id="cookie-preferences">Cookie preferences</h2>
+    <p>Current optional analytics setting: <strong>{{ 'Enabled' if analytics_enabled else 'Disabled' }}</strong>.</p>
+
+    <form method="post" action="{{url_for('cookie_preferences')}}" class="actions">
+        <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+        <button name="choice" value="essential" class="button">Essential only</button>
+        <button name="choice" value="analytics" class="outline">Allow optional analytics</button>
+    </form>
+</section>
+{% endblock %}

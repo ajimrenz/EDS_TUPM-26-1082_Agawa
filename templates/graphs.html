@@ -1,0 +1,34 @@
+<section class="section-head">
+    <div>
+        <p class="eyebrow">VISUAL EVIDENCE</p>
+        <h2>Research visualizations</h2>
+    </div>
+</section>
+
+{% if report %}
+<div class="graphs">
+    {% for key,title in [('histogram','01 · ETo distribution'),('heatmap','02 · Correlation matrix'),('boxplot','03 · Seasonal comparison')] %}
+    <article class="graph">
+        <h3>{{title}}</h3>
+        <img src="{{url_for('asset',name=key)}}" alt="{{title}} — {{report.interpretations[key]}}" loading="lazy" decoding="async">
+        <p>{{report.interpretations[key]}}</p>
+        <a href="{{url_for('asset',name=key,download=1)}}">Download PNG</a>
+    </article>
+    {% endfor %}
+
+    {% for key,title in [('trend','04 · Daily ETo progression'),('monthly','05 · Monthly paired observations')] %}
+    <article class="graph wide">
+        <h3>{{title}}</h3>
+        <iframe title="{{title}}" src="{{url_for('asset',name=key)}}" loading="lazy" sandbox="allow-scripts"></iframe>
+        <p>{{report.interpretations[key]}}</p>
+        <a href="{{url_for('asset',name=key,download=1)}}">Download playable HTML</a>
+    </article>
+    {% endfor %}
+</div>
+
+{% else %}
+<article class="empty">
+    <h3>Visualizations not generated</h3>
+    <p>Import the real AZMet CSV and run the pipeline. No fabricated plots are displayed.</p>
+</article>
+{% endif %}

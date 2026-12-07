@@ -1,0 +1,63 @@
+{
+  "filtered_rows": 1827,
+  "duplicate_rows_removed": 0,
+  "missing_by_variable": {
+    "eto_mm": 1,
+    "temp_c": 0,
+    "humidity_pct": 0,
+    "solar_mj_m2": 0,
+    "wind_m_s": 0
+  },
+  "missing_rows": 1,
+  "invalid_physical_rows": 0,
+  "qc_flag_rows": 0,
+  "qc_flags_by_variable": {
+    "eto_mm": 0,
+    "temp_c": 0,
+    "humidity_pct": 0,
+    "solar_mj_m2": 0,
+    "wind_m_s": 0
+  },
+  "excluded_after_deduplication": 1,
+  "final_rows": 1826,
+  "expected_calendar_days": 1827,
+  "dates_without_clean_record": 1,
+  "raw_rows": 1827,
+  "outside_filter_or_invalid_key": 0,
+  "conversion_failures": {
+    "station_id": 0,
+    "date": 0,
+    "eto_mm": 0,
+    "temp_c": 0,
+    "humidity_pct": 0,
+    "solar_mj_m2": 0,
+    "wind_m_s": 0
+  },
+  "column_mapping": {
+    "station_id": "meta_station_id",
+    "date": "datetime",
+    "eto_mm": "eto_pen_mon",
+    "temp_c": "temp_air_meanC",
+    "humidity_pct": "relative_humidity_mean",
+    "solar_mj_m2": "sol_rad_total",
+    "wind_m_s": "wind_spd_mean_mps"
+  },
+  "qc_columns_present": [
+    "meta_needs_review"
+  ],
+  "source_sha256": "a5f3ed7ccb85446816c944af01b427370117ec6fdc935cc49bd8f7973acb1383",
+  "station": "az01",
+  "start": "2020-01-01",
+  "end": "2024-12-31",
+  "observed_start": "2020-01-01",
+  "observed_end": "2024-12-31",
+  "processing_seconds": 2.9439,
+  "timing_scope": "CSV load through creation of all plots and numerical CSV exports; excludes publication of final files and browser rendering.",
+  "interpretations": {
+    "histogram": "Mean ETo 4.68 mm/day; median 4.70; sample SD 2.22. 0 observations flagged by the IQR rule, not automatically removed.",
+    "heatmap": "Pearson ETo\u2013temperature r = 0.870.",
+    "boxplot": "Summer mean 6.94 mm/day is higher than winter mean 2.17 mm/day (difference +4.77). This is descriptive, not causal. ETo is derived from weather inputs.",
+    "trend": "Each frame reveals observed daily ETo through a calendar month; gaps are not interpolated.",
+    "monthly": "Each frame displays paired observations for one calendar month. Fixed axes allow comparison; association is not causation."
+  }
+}

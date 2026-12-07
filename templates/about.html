@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Methodology | AgriFlux Analytics{% endblock %}
+
+{% block content %}
+<p class="eyebrow">AGR-01 / METHODS</p>
+<h1>Research methodology</h1>
+
+<section class="panel prose">
+    <h2>Source and scope</h2>
+    <p>University of Arizona Cooperative Extension, Arizona Meteorological Network (AZMet). Study subset: Tucson, station az01, 2020–2024. The source provides historical weather observations. Reference ETo is calculated by the provider from meteorological observations. This project does not estimate actual crop water use.</p>
+    <p>
+        <a href="https://www.azmet.arizona.edu/about/data-variables">Data dictionary</a> ·
+        <a href="https://www.azmet.arizona.edu/past-data">Data download</a>
+    </p>
+
+    <h2>Data pipeline</h2>
+    <div class="process">Load → Standardize → Filter → Clean → Analyze → Visualize → Export</div>
+    <p>Metric columns are validated; raw source files are preserved. Exact duplicate rows are removed. Conflicting station/date records require resolution. Complete cases are used; nonzero, unknown or missing station review flags are excluded as a conservative quality-control rule, and outliers remain for analysis. The station review flag is required.</p>
+
+    <h2>Mathematical framework</h2>
+    <p>Mean = Σx/n; sample variance = Σ(x − mean)²/(n − 1); sample SD = √variance. Median and quartiles summarize spread. IQR = Q3 − Q1; flags occur below Q1 − 1.5 IQR or above Q3 + 1.5 IQR. Skewness uses SciPy's bias-corrected Fisher–Pearson coefficient. Pearson r is the centered cross-product divided by the product of centered sums-of-squares square roots. Constant-variable correlations are undefined.</p>
+
+    <h2>Comparison and limitations</h2>
+    <p>Summer (JJA) and winter (DJF) observations are compared descriptively. Overall summaries also include the remaining months. ETo depends mathematically on weather input variables, and consecutive observations may be autocorrelated. These associations do not establish causation, crop irrigation requirements or predictive performance.</p>
+
+    <h2>Application architecture</h2>
+    <p>Activity 10's Flask, Jinja, SQLite, Flask-Login, Flask-WTF and SQLAlchemy foundation is extended with a modular analysis pipeline. Research output files are served through authenticated routes; logout is POST and CSRF protected.</p>
+
+    <h2>Project</h2>
+    <p>AgriFlux Analytics · Computer Programming 1 · BSECE · Technological University of the Philippines, Manila. </p>
+</section>
+{% endblock %}

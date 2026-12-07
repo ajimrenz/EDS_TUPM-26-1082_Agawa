@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Research overview | AgriFlux Analytics{% endblock %}
+
+{% block content %}
+<section class="section-head">
+    <div>
+        <p class="eyebrow">RESEARCH WORKSPACE / AGR-01</p>
+        <h1>Research overview</h1>
+        <p class="muted">AZMet · Tucson (az01) · Jan 2020–Dec 2024 · daily metric data</p>
+    </div>
+
+    <form method="post" action="{{url_for('regenerate')}}" data-run>
+        <input type="hidden" name="csrf_token" value="{{csrf_token()}}">
+        <button class="button" type="submit">Run analysis ↻</button>
+    </form>
+</section>
+
+<div class="notice">
+    Reference evapotranspiration (ETo) is calculated from weather measurements; it does not represent actual crop water consumption.
+</div>
+
+{% if report %}
+{% set eto=stats[stats.variable=='eto_mm'].iloc[0] %}
+
+<div class="cards four">
+    <article>
+        <span>Clean observations</span>
+        <strong>{{report.final_rows}}</strong>
+        <small>{{report.raw_rows}} source rows</small>
+    </article>
+
+    <article>
+        <span>Mean ETo</span>
+        <strong>{{eto['mean']}}</strong>
+        <small>mm/day</small>
+    </article>
+
+    <article>
+        <span>Sample ETo SD</span>
+        <strong>{{eto['sd']}}</strong>
+        <small>mm/day</small>
+    </article>
+
+    <article>
+        <span>Flagged ETo outliers</span>
+        <strong>{{eto['outliers']}}</strong>
+        <small>Retained</small>
+    </article>
+</div>
+
+<section class="panel">
+    <h2>Data integrity</h2>
+    <p>Observed {{report.observed_start}} to {{report.observed_end}} · {{report.processing_seconds}} s processing ({{report.timing_scope}})</p>
+
+    <dl class="metrics">
+        <dt>Source rows</dt>
+        <dd>{{report.raw_rows}}</dd>
+
+        <dt>Outside filter / invalid key</dt>
+        <dd>{{report.outside_filter_or_invalid_key}}</dd>
+
+        <dt>Filtered rows</dt>
+        <dd>{{report.filtered_rows}}</dd>
+
+        <dt>Duplicate rows removed</dt>
+        <dd>{{report.duplicate_rows_removed}}</dd>
+
+        <dt>Missing rows (after deduplication)</dt>
+        <dd>{{report.missing_rows}}</dd>
+
+        <dt>Physical invalid rows</dt>
+        <dd>{{report.invalid_physical_rows}}</dd>
+
+        <dt>QC flagged rows</dt>
+        <dd>{{report.qc_flag_rows}}</dd>
+
+        <dt>Unique excluded rows after deduplication</dt>
+        <dd>{{report.excluded_after_deduplication}}</dd>
+
+        <dt>Final rows</dt>
+        <dd>{{report.final_rows}}</dd>
+
+        <dt>Calendar days without a clean record</dt>
+        <dd>{{report.dates_without_clean_record}}</dd>
+    </dl>
+
+    <p class="muted">Exclusion categories may overlap. Source QC columns detected: {{report.qc_columns_present|join(', ') or 'None; verify source QC availability.'}}</p>
+
+    <a href="{{url_for('asset',name='summary',download=1)}}">Download complete cleaning report</a>
+</section>
+
+<section class="panel">
+    <h2>Descriptive statistics</h2>
+    <p>Sample SD and variance use ddof=1. Variance has squared units. Undefined results appear as N/A.</p>
+
+    <div class="table-scroll">
+        {{stats.to_html(index=False,classes='data-table')|safe}}
+    </div>
+
+    <a href="{{url_for('asset',name='descriptive',download=1)}}">Download statistics</a>
+</section>
+
+<section class="panel">
+    <h2>Seasonal statistics</h2>
+    <p>Summer = June–August; winter = December–February. Other months are included in overall analysis only. Group IQR flags use group-specific bounds.</p>
+
+    <div class="table-scroll">
+        {{groups.to_html(index=False,classes='data-table')|safe}}
+    </div>
+
+    <a href="{{url_for('asset',name='groups',download=1)}}">Download group comparison</a> ·
+    <a href="{{url_for('asset',name='correlation',download=1)}}">Download correlation matrix</a>
+</section>
+
+{% else %}
+
+<section class="empty">
+    <p class="eyebrow">DATA REQUIRED</p>
+    <h2>Connect your research dataset.</h2>
+    <p>Save the merged daily AZMet report as <code>data/raw/azmet_daily.csv</code>, then select Run analysis. Run the analysis after adding the data file.</p>
+    <a href="https://www.azmet.arizona.edu/past-data">Official AZMet data</a>
+</section>
+
+{% endif %}
+
+{% include 'graphs.html' %}
+
+{% endblock %}

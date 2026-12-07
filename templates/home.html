@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">SMART AGRICULTURE · AGR-01</p>
+        <h1>Understand the water demand of a changing environment.</h1>
+        <p class="lead">Explore reference evapotranspiration and the weather conditions that shape agricultural water demand through reproducible engineering analytics.</p>
+
+        <div class="actions">
+            <a class="button" href="{{url_for('dashboard')}}">Explore dashboard →</a>
+            <a class="text-link" href="{{url_for('about')}}">Research methodology</a>
+        </div>
+
+        <p class="muted">AZMet Tucson · Daily weather observations · 2020–2024</p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="contours"></div>
+        <div class="orbit one"></div>
+        <div class="orbit two"></div>
+        <div class="hero-caption">WATER / WEATHER / DATA</div>
+    </div>
+</section>
+
+<section class="cards three">
+    <article>
+        <span class="eyebrow">01 / OBSERVE</span>
+        <h2>Real weather records</h2>
+        <p>Trace each result back to the selected station and time period.</p>
+    </article>
+
+    <article>
+        <span class="eyebrow">02 / ANALYZE</span>
+        <h2>Statistical evidence</h2>
+        <p>Study distributions, seasonal variation, unusual values and correlations.</p>
+    </article>
+
+    <article>
+        <span class="eyebrow">03 / EXPLORE</span>
+        <h2>Playable data views</h2>
+        <p>Follow daily ETo and monthly temperature relationships.</p>
+    </article>
+</section>
+{% endblock %}
